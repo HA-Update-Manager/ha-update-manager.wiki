@@ -111,6 +111,31 @@ automation:
             clickAction: /update-manager/history
 ```
 
+## Example: notify yourself when an install fails
+
+Mirrors the built-in "Failed updates" persistent notification's own content:
+
+```yaml
+automation:
+  - alias: "Update Manager: notify when an install fails"
+    trigger:
+      - trigger: event
+        event_type: update_manager_install_failed
+    variables:
+      device_name: >-
+        {{ state_attr(trigger.event.data.entity_id, 'friendly_name') | regex_replace("\\s*Update$", "") }}
+    action:
+      - action: notify.notify  # replace with your own target, e.g. notify.mobile_app_your_phone
+        data:
+          title: "Update failed"
+          message: >-
+            {{ device_name }} couldn't be updated to version {{ trigger.event.data.to_version }}. Check the
+            Home Assistant logs, or install it manually.
+          data:
+            url: /update-manager/updates
+            clickAction: /update-manager/updates
+```
+
 ## Example: notify yourself when something needs a manual install
 
 `sensor.update_manager_needs_manual_action` lists the affected entities in its own `entities` attribute
@@ -138,9 +163,13 @@ automation:
             clickAction: /update-manager/updates
 ```
 
-Want one combined notification setup for all three, with a notification that replaces itself instead of
-stacking, clears itself once resolved, and an Install/Skip button right on the manual-install one? See the
-notify Blueprint instead, these three stay deliberately simple.
+Want one combined notification setup for all four, matching the built-in persistent notifications so
+nothing is missed either way, with a notification that replaces itself instead of stacking, clears
+itself once resolved, and an Install/Skip button right on the manual-install one?
+
+[![Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FHA-Update-Manager%2Fha-update-manager%2Fmain%2Fblueprints%2Fautomation%2Fupdate_manager%2Fnotifications.yaml)
+
+These four examples stay deliberately simple.
 
 Want to run an update's release notes through your own AI setup before letting it proceed? The same
 `update_manager_announced` event plus `update_manager.get_release_notes` and
