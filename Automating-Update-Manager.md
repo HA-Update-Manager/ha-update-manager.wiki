@@ -129,43 +129,83 @@ automation:
             clickAction: /update-manager/history
 ```
 
-## Example: notify yourself when something needs a manual install
+## Example: notify yourself when something needs a manual install, with an Install button
 
 `sensor.update_manager_needs_manual_action` lists the affected entities in its own `entities` attribute
-(`entity_id`, `installed_version`, `latest_version` each), so a notification can name them instead of
-just giving a bare count. A fixed `tag` replaces the previous notification instead of stacking a new one
-every time that list changes, and a `clear_notification` removes it once nothing needs you anymore:
+(`entity_id`, `installed_version`, `latest_version` each). One notification per entity, each with its own
+`tag` (so a later change to just that one replaces its own notification, not someone else's) and two
+action buttons. Comparing the sensor's old and new attribute value in the same trigger clears a
+notification for any entity that drops out of the list (installed, skipped, excluded, and so on), instead
+of leaving it behind:
 
 ```yaml
 automation:
-  - alias: "Update Manager: notify when something needs a manual install"
+  - alias: "Update Manager: notify per entity needing a manual install"
     trigger:
       - trigger: state
         entity_id: sensor.update_manager_needs_manual_action
     action:
-      - if:
-          - condition: numeric_state
-            entity_id: sensor.update_manager_needs_manual_action
-            above: 0
+      - variables:
+          before_ids: >-
+            {{ trigger.from_state.attributes.entities | default([]) | map(attribute='entity_id') | list }}
+          after: "{{ trigger.to_state.attributes.entities | default([]) }}"
+          after_ids: "{{ after | map(attribute='entity_id') | list }}"
+      - repeat:
+          for_each: "{{ [i for i in before_ids if i not in after_ids] }}"
+          sequence:
+            - action: notify.notify  # replace with your own target, e.g. notify.mobile_app_your_phone
+              data:
+                message: "clear_notification"
+                data:
+                  tag: "update_manager_manual_{{ repeat.item }}"
+      - repeat:
+          for_each: "{{ after }}"
+          sequence:
+            - action: notify.notify  # replace with your own target, e.g. notify.mobile_app_your_phone
+              data:
+                title: "Ready, but won't auto-install"
+                message: >-
+                  {{ state_attr(repeat.item.entity_id, 'friendly_name') | regex_replace("\\s*Update$", "") }}:
+                  {{ repeat.item.installed_version }} → {{ repeat.item.latest_version }}
+                data:
+                  tag: "update_manager_manual_{{ repeat.item.entity_id }}"
+                  url: /update-manager/updates
+                  clickAction: /update-manager/updates
+                  actions:
+                    - action: "UM_INSTALL_{{ repeat.item.entity_id }}"
+                      title: "Install now"
+                    - action: "UM_SKIP_{{ repeat.item.entity_id }}"
+                      title: "Skip this version"
+```
+
+A second automation catches the button tap. The entity_id lives inside the action id itself (`UM_INSTALL_update.xxx`), not in a separate data field, since the Companion App only echoes other data fields back on Android, never on iOS:
+
+```yaml
+automation:
+  - alias: "Update Manager: handle the manual-install notification buttons"
+    trigger:
+      - trigger: event
+        event_type: mobile_app_notification_action
+    condition: >-
+      {{ trigger.event.data.action.startswith('UM_INSTALL_') or trigger.event.data.action.startswith('UM_SKIP_') }}
+    variables:
+      install_action: "{{ trigger.event.data.action.startswith('UM_INSTALL_') }}"
+      target_entity: "{{ trigger.event.data.action | regex_replace('^UM_(INSTALL|SKIP)_', '') }}"
+    action:
+      - if: "{{ install_action }}"
         then:
-          - action: notify.notify  # replace with your own target, e.g. notify.mobile_app_your_phone
-            data:
-              title: "Updates waiting on you"
-              message: |-
-                Ready, but won't auto-install on their own:
-                {% for u in state_attr('sensor.update_manager_needs_manual_action', 'entities') -%}
-                - {{ state_attr(u.entity_id, 'friendly_name') | regex_replace("\\s*Update$", "") }}: {{ u.installed_version }} → {{ u.latest_version }}
-                {% endfor -%}
-              data:
-                tag: update_manager_needs_manual_action
-                url: /update-manager/updates
-                clickAction: /update-manager/updates
+          - action: update.install
+            target:
+              entity_id: "{{ target_entity }}"
         else:
-          - action: notify.notify
-            data:
-              message: "clear_notification"
-              data:
-                tag: update_manager_needs_manual_action
+          - action: update.skip
+            target:
+              entity_id: "{{ target_entity }}"
+      - action: notify.notify  # same target as the automation above
+        data:
+          message: "clear_notification"
+          data:
+            tag: "update_manager_manual_{{ target_entity }}"
 ```
 
 Want to run an update's release notes through your own AI setup before letting it proceed? The same
