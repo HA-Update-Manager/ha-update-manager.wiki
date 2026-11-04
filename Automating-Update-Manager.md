@@ -94,6 +94,41 @@ automation:
                 tag: "{{ device_name }}"
 ```
 
+## Example: notify yourself when something gets installed
+
+Reuses the same `install_method`/`auto_install_reason` wording the History tab itself shows, so this
+reads consistently with the panel:
+
+```yaml
+automation:
+  - alias: "Update Manager: notify when something gets installed"
+    trigger:
+      - trigger: event
+        event_type: update_manager_installed
+    variables:
+      device_name: >-
+        {{ state_attr(trigger.event.data.entity_id, 'friendly_name') | regex_replace("\\s*Update$", "") }}
+      reason: >-
+        {{ {"trusted_voter": "a trusted vote", "rules": "your own rules", "whitelist": "the always-auto-install list"}.get(trigger.event.data.auto_install_reason) }}
+    action:
+      - action: notify.notify  # replace with your own target, e.g. notify.mobile_app_your_phone
+        data:
+          title: "Update installed"
+          message: >-
+            {{ device_name }} updated from {{ trigger.event.data.from_version }} to
+            {{ trigger.event.data.to_version }}
+            {% if trigger.event.data.auto_installed -%}
+            (auto-installed, {{ reason }}).
+            {%- elif trigger.event.data.install_method == "manual" -%}
+            (installed manually).
+            {%- else -%}
+            (installed outside Home Assistant).
+            {%- endif %}
+          data:
+            url: /update-manager/history
+            clickAction: /update-manager/history
+```
+
 ## Example: notify yourself when something needs a manual install
 
 `sensor.update_manager_needs_manual_action` lists the affected entities in its own `entities` attribute
