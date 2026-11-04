@@ -5,8 +5,9 @@ integration-category repo, never a plugin, no exceptions.
 Update Manager fills that gap with its own, optional convention, not an official HACS/Marketplace one:
 ship a `brand/icon.png` at your repo's root (not nested under `custom_components/`, plugins don't have
 one), and Update Manager picks it up automatically. A `brand/dark_icon.png` next to it is used instead
-whenever the viewer's own Home Assistant is in dark mode, same optional pair the
-[official brands repo](https://github.com/home-assistant/brands) itself supports for integrations.
+whenever the viewer's own Home Assistant is in dark mode, same optional pair a custom
+[integration itself ships locally](https://contributors.home-assistant.io/core/integrations/brands/)
+since Home Assistant 2026.3.
 
 A few things worth knowing:
 
