@@ -12,6 +12,8 @@ why you'd want it, and how to install and set it up. This Wiki covers the rest, 
   exposes, with a ready-to-paste example automation.
 * **[Known limitations](Known-limitations)**: what it deliberately doesn't do, or can't do yet.
 * **[Troubleshooting](Troubleshooting)**: fixes for the most common questions.
+* **[For card authors](For-card-authors)**: maintain your own Lovelace card? How to get it a real icon
+  in Update Manager's own lists.
 
 ## Something not covered here?
 
