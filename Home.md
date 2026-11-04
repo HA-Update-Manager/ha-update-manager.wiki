@@ -3,6 +3,8 @@
 The [README](https://github.com/HA-Update-Manager/ha-update-manager#readme) covers what Update Manager is,
 why you'd want it, and how to install and set it up. This Wiki covers the rest, in detail:
 
+* **[Reading the panel](Reading-the-panel)** — what the badges, statuses, and the detail dialog's own
+  timeline actually mean.
 * **[How auto-install decides](How-auto-install-decides)** — the exact order Update Manager checks
   before installing anything on its own.
 * **[Settings reference](Settings-reference)** — every setting on the Settings tab, explained.
