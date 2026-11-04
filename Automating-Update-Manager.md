@@ -38,7 +38,9 @@ without the panel involved, e.g. analyzing release notes before letting a schedu
 The same message the built-in persistent notification already shows, just on your phone instead. The
 exact time comes first for a quick glance, the precise date/time after it as a fallback: a relative time
 like "in 6 hours" goes stale once you actually read the notification later, the same reason the panel's
-own status text sticks to absolute times instead of a countdown.
+own status text sticks to absolute times instead of a countdown. A per-device `tag` replaces an earlier
+announcement for that same device instead of stacking a new one, and clears itself the moment that
+install actually happens.
 
 ```yaml
 automation:
@@ -46,22 +48,36 @@ automation:
     trigger:
       - trigger: event
         event_type: update_manager_announced
+        id: announced
+      - trigger: event
+        event_type: update_manager_installed
+        id: installed
     variables:
       device_name: >-
         {{ state_attr(trigger.event.data.entity_id, 'friendly_name') | regex_replace("\\s*Update$", "") }}
     action:
-      - action: notify.notify  # replace with your own target, e.g. notify.mobile_app_your_phone
-        data:
-          title: "Scheduled update"
-          message: >-
-            Update Manager wants to update {{ device_name }} to version {{ trigger.event.data.to_version }}
-            in {{ as_datetime(trigger.event.data.execute_at) | time_until }}
-            (on {{ as_timestamp(trigger.event.data.execute_at) | timestamp_custom('%d-%m-%Y %H:%M') }}).
-          data:
-            url: /update-manager/updates
-            clickAction: /update-manager/updates
-            group: update_manager_announced  # bundles these together in the notification shade
-            tag: "{{ device_name }}"         # a newer announcement for the same device replaces the old one
+      - if:
+          - condition: trigger
+            id: announced
+        then:
+          - action: notify.notify  # replace with your own target, e.g. notify.mobile_app_your_phone
+            data:
+              title: "Scheduled update"
+              message: >-
+                Update Manager wants to update {{ device_name }} to version {{ trigger.event.data.to_version }}
+                in {{ as_datetime(trigger.event.data.execute_at) | time_until }}
+                (on {{ as_timestamp(trigger.event.data.execute_at) | timestamp_custom('%d-%m-%Y %H:%M') }}).
+              data:
+                url: /update-manager/updates
+                clickAction: /update-manager/updates
+                group: update_manager_announced  # bundles these together in the notification shade
+                tag: "{{ device_name }}"
+        else:
+          - action: notify.notify
+            data:
+              message: "clear_notification"
+              data:
+                tag: "{{ device_name }}"
 ```
 
 ## Example: keep one notification updated for manual installs
