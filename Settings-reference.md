@@ -3,7 +3,7 @@ what each one actually does.
 
 ## Master switch
 
-A single switch (`switch.update_manager_enabled`) that pauses all auto-install activity in one click,
+A single switch (`switch.update_manager`) that pauses all auto-install activity in one click,
 without touching any of the rules below, so flipping it back on picks up exactly where it left off.
 
 ## Per-size rules
