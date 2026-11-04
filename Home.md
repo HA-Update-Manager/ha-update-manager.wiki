@@ -1,1 +1,22 @@
-Welcome to the ha-update-manager wiki!
+# Update Manager Wiki
+
+The [README](https://github.com/HA-Update-Manager/ha-update-manager#readme) covers what Update Manager is,
+why you'd want it, and how to install and set it up. This Wiki covers the rest, in detail:
+
+* **[How auto-install decides](How-auto-install-decides)** — the exact order Update Manager checks
+  before installing anything on its own.
+* **[Settings reference](Settings-reference)** — every setting on the Settings tab, explained.
+* **[Automating Update Manager](Automating-Update-Manager)** — the sensors, events, and actions it
+  exposes, with a ready-to-paste example automation.
+* **[Known limitations](Known-limitations)** — what it deliberately doesn't do, or can't do yet.
+* **[Troubleshooting](Troubleshooting)** — fixes for the most common questions.
+
+## Something not covered here?
+
+* **Found a bug?** [Open an issue](https://github.com/HA-Update-Manager/ha-update-manager/issues/new/choose).
+* **Have an idea for a new feature?** Same place, there's a template for that too.
+* **Have a question, or ran into something that isn't a bug?** Ask in
+  [Discussions > Q&A](https://github.com/HA-Update-Manager/ha-update-manager/discussions/categories/q-a).
+* **Built something cool with it** (an automation, a dashboard)? Show it off in
+  [Discussions > Show and tell](https://github.com/HA-Update-Manager/ha-update-manager/discussions/categories/show-and-tell) —
+  others might want to use it too.

@@ -1,0 +1,69 @@
+Every entity Update Manager creates lives under its own "Update Manager" device.
+
+## Status sensors
+
+One per status the Updates tab groups by: `sensor.update_manager_ready`, `_waiting`, `_blocked`,
+`_skipped`, `_not_installable`. Each sensor's state is that status's own count, with affected entities
+listed in its attributes; point a `numeric_state` trigger at one directly, e.g. to notify when anything
+becomes Discouraged. `sensor.update_manager_needs_manual_action` separately counts "Ready to update"
+entities that won't auto-install on their own, i.e. what's left for you to do yourself.
+
+## Events
+
+Fired on `hass.bus` for the three discrete moments an automation might want to react to:
+
+| Event | Fired when | Data |
+| --- | --- | --- |
+| `update_manager_announced` | An auto-install countdown starts | `entity_id`, `from_version`, `to_version`, `release_url`, `execute_at` |
+| `update_manager_installed` | An install completes, auto or manual alike | `entity_id`, `from_version`, `to_version`, `auto_installed`, `install_method`, `auto_install_reason`, `trusted_voter_usernames` |
+| `update_manager_install_failed` | An auto-install's `update.install` call raised | `entity_id`, `to_version` |
+
+Ongoing status is already covered by the sensors above; these events are only for the moments in
+between. `install_method` is `auto`, `manual`, or `external` (updated itself outside Home Assistant, e.g.
+a device with its own separate auto-update setting).
+
+## Actions
+
+Available under Settings > Tools > Actions, so an automation can act on `update_manager_announced`
+without the panel involved, e.g. analyzing release notes before letting a scheduled auto-install proceed:
+
+| Action | Does |
+| --- | --- |
+| `update_manager.get_release_notes` | Returns the same compiled release notes the update-detail dialog itself shows, from the currently installed version up to `to_version` (defaults to the entity's own current latest version if omitted). |
+| `update_manager.cancel_scheduled_install` | Cancels a scheduled auto-install for `to_version` (same default as above). |
+
+## Example: notify yourself for every scheduled auto-install
+
+The same message the built-in persistent notification already shows, just on your phone instead:
+
+```yaml
+automation:
+  - alias: "Update Manager: notify on scheduled auto-install"
+    trigger:
+      - trigger: event
+        event_type: update_manager_announced
+    variables:
+      device_name: >-
+        {{ state_attr(trigger.event.data.entity_id, 'friendly_name') | regex_replace("\\s*Update$", "") }}
+    action:
+      - action: notify.notify  # replace with your own target, e.g. notify.mobile_app_your_phone
+        data:
+          title: "Scheduled update"
+          message: >-
+            Update Manager wants to update {{ device_name }} to version {{ trigger.event.data.to_version }}
+            on {{ as_timestamp(trigger.event.data.execute_at) | timestamp_custom('%d-%m-%Y %H:%M') }}.
+          data:
+            url: /update-manager/updates
+            clickAction: /update-manager/updates
+            group: update_manager_announced  # bundles these together in the notification shade
+            tag: "{{ device_name }}"         # a newer announcement for the same device replaces the old one
+```
+
+Want to run an update's release notes through your own AI setup before letting it proceed? The same
+`update_manager_announced` event plus `update_manager.get_release_notes` and
+`update_manager.cancel_scheduled_install` give you everything needed to do that from an automation, with
+Update Manager staying deterministic and provider-independent. See
+[issue #9](https://github.com/HA-Update-Manager/ha-update-manager/issues/9) for the discussion that led to
+these actions, and
+[Discussions > Show and tell](https://github.com/HA-Update-Manager/ha-update-manager/discussions/categories/show-and-tell)
+for a working example someone already built this way.
