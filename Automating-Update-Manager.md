@@ -8,6 +8,10 @@ Every entity Update Manager creates lives under its own "Update Manager" device.
   becomes Discouraged.
 * `sensor.update_manager_needs_manual_action` separately counts "Ready to update" entities that won't
   auto-install on their own, i.e. what's left for you to do yourself.
+* `sensor.update_manager_pending_installs`/`sensor.update_manager_failed_installs` expose the exact
+  same live lists the built-in "Scheduled updates"/"Failed updates" persistent notifications are built
+  from (entity_id/to_version/execute_at, and entity_id/to_version/reason respectively), so an
+  automation can read the same information those notifications show.
 
 ## Events
 
