@@ -23,6 +23,20 @@ Ongoing status is already covered by the sensors above; these events are only fo
 between. `install_method` is `auto`, `manual`, or `external` (updated itself outside Home Assistant, e.g.
 a device with its own separate auto-update setting).
 
+## Native automation triggers (beta)
+
+The same three moments above also show up directly in the automation editor's own trigger picker
+(search for "Update Manager"), each with a native entity-target field to narrow it to specific update
+entities, instead of a plain Event trigger with the raw event type and manual entity matching:
+
+* **Scheduled auto-install**: same moment as `update_manager_announced`.
+* **Installed**: same moment as `update_manager_installed`.
+* **Install failed**: same moment as `update_manager_install_failed`.
+
+Marked beta: built on a Home Assistant trigger API that's still young and can still change, so these
+might need adjusting on a future Home Assistant release. Existing automations using them aren't expected
+to break, but it's worth knowing before building something critical on top of them.
+
 ## Actions
 
 Available under Settings > Tools > Actions, so an automation can act on `update_manager_announced`
