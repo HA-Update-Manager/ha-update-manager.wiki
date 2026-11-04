@@ -94,7 +94,7 @@ automation:
                 tag: "{{ device_name }}"
 ```
 
-## Example: keep one notification updated for manual installs
+## Example: notify yourself when something needs a manual install
 
 `sensor.update_manager_needs_manual_action` lists the affected entities in its own `entities` attribute
 (`entity_id`, `installed_version`, `latest_version` each), so a notification can name them instead of
@@ -103,7 +103,7 @@ every time that list changes, and a `clear_notification` removes it once nothing
 
 ```yaml
 automation:
-  - alias: "Update Manager: keep one notification updated for manual installs"
+  - alias: "Update Manager: notify when something needs a manual install"
     trigger:
       - trigger: state
         entity_id: sensor.update_manager_needs_manual_action
