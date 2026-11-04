@@ -165,7 +165,7 @@ automation:
 
 Want one combined notification setup for all four, matching the built-in persistent notifications so
 nothing is missed either way, with a notification that replaces itself instead of stacking, clears
-itself once resolved, and an Install/Skip button right on the manual-install one?
+itself once resolved, and an Install button right on the manual-install one?
 
 [![Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FHA-Update-Manager%2Fha-update-manager%2Fmain%2Fblueprints%2Fautomation%2Fupdate_manager%2Fnotifications.yaml)
 
