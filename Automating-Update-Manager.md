@@ -35,7 +35,10 @@ without the panel involved, e.g. analyzing release notes before letting a schedu
 
 ## Example: notify yourself for every scheduled auto-install
 
-The same message the built-in persistent notification already shows, just on your phone instead:
+The same message the built-in persistent notification already shows, just on your phone instead. The
+exact time comes first for a quick glance, the precise date/time after it as a fallback: a relative time
+like "in 6 hours" goes stale once you actually read the notification later, the same reason the panel's
+own status text sticks to absolute times instead of a countdown.
 
 ```yaml
 automation:
@@ -52,12 +55,52 @@ automation:
           title: "Scheduled update"
           message: >-
             Update Manager wants to update {{ device_name }} to version {{ trigger.event.data.to_version }}
-            on {{ as_timestamp(trigger.event.data.execute_at) | timestamp_custom('%d-%m-%Y %H:%M') }}.
+            in {{ as_datetime(trigger.event.data.execute_at) | time_until }}
+            (on {{ as_timestamp(trigger.event.data.execute_at) | timestamp_custom('%d-%m-%Y %H:%M') }}).
           data:
             url: /update-manager/updates
             clickAction: /update-manager/updates
             group: update_manager_announced  # bundles these together in the notification shade
             tag: "{{ device_name }}"         # a newer announcement for the same device replaces the old one
+```
+
+## Example: keep one notification updated for manual installs
+
+`sensor.update_manager_needs_manual_action` lists the affected entities in its own `entities` attribute
+(`entity_id`, `installed_version`, `latest_version` each), so a notification can name them instead of
+just giving a bare count. A fixed `tag` replaces the previous notification instead of stacking a new one
+every time that list changes, and a `clear_notification` removes it once nothing needs you anymore:
+
+```yaml
+automation:
+  - alias: "Update Manager: keep one notification updated for manual installs"
+    trigger:
+      - trigger: state
+        entity_id: sensor.update_manager_needs_manual_action
+    action:
+      - if:
+          - condition: numeric_state
+            entity_id: sensor.update_manager_needs_manual_action
+            above: 0
+        then:
+          - action: notify.notify  # replace with your own target, e.g. notify.mobile_app_your_phone
+            data:
+              title: "Updates waiting on you"
+              message: |-
+                Ready, but won't auto-install on their own:
+                {% for u in state_attr('sensor.update_manager_needs_manual_action', 'entities') -%}
+                - {{ state_attr(u.entity_id, 'friendly_name') | regex_replace("\\s*Update$", "") }}: {{ u.installed_version }} → {{ u.latest_version }}
+                {% endfor -%}
+              data:
+                tag: update_manager_needs_manual_action
+                url: /update-manager/updates
+                clickAction: /update-manager/updates
+        else:
+          - action: notify.notify
+            data:
+              message: "clear_notification"
+              data:
+                tag: update_manager_needs_manual_action
 ```
 
 Want to run an update's release notes through your own AI setup before letting it proceed? The same
