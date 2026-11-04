@@ -2,11 +2,12 @@ Every entity Update Manager creates lives under its own "Update Manager" device.
 
 ## Status sensors
 
-One per status the Updates tab groups by: `sensor.update_manager_ready`, `_waiting`, `_blocked`,
-`_skipped`, `_not_installable`. Each sensor's state is that status's own count, with affected entities
-listed in its attributes; point a `numeric_state` trigger at one directly, e.g. to notify when anything
-becomes Discouraged. `sensor.update_manager_needs_manual_action` separately counts "Ready to update"
-entities that won't auto-install on their own, i.e. what's left for you to do yourself.
+* One per status the Updates tab groups by: `sensor.update_manager_ready`, `_waiting`, `_blocked`,
+  `_skipped`, `_not_installable`. Each sensor's state is that status's own count, with affected entities
+  listed in its attributes; point a `numeric_state` trigger at one directly, e.g. to notify when anything
+  becomes Discouraged.
+* `sensor.update_manager_needs_manual_action` separately counts "Ready to update" entities that won't
+  auto-install on their own, i.e. what's left for you to do yourself.
 
 ## Events
 
