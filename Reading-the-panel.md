@@ -16,6 +16,14 @@ Each row's trailing badge:
 An entity on the always-exclude list still goes through the same Postponed wait as any other, "Always
 manual" only changes whether it auto-installs once ready, not whether it waits first.
 
+A second, separate pill can sit right next to that one, whenever anyone has already voted on this exact
+version jump:
+
+| Badge | Meaning |
+| :--- | :--- |
+| <img src="badge_updates_healthy.png" width="92" height="48" alt="Thumb-up icon with a count"> | This many healthy votes, no problematic ones reported. |
+| <img src="badge_updates_problematic.png" width="92" height="48" alt="Alert icon with a count"> | This many problematic votes. Shown instead of the healthy count whenever there's at least one, even if healthy votes also exist, see **Discouraged** below. |
+
 The row's own status text underneath adds the rest: **Discouraged** means a problematic community
 verdict is holding it back; **Skipped** means you used Home Assistant's own "Skip this version" on it. A
 line ending in "⋅ Always manual" means this entity is on the always-exclude list, see
