@@ -1,4 +1,4 @@
-What the Updates tab, History tab, and the update-detail dialog actually show you.
+What each tab, and the update-detail dialog, actually show you.
 
 ## Updates tab
 
@@ -60,3 +60,7 @@ Entries are grouped into Today, Yesterday, This week, This month, and Earlier. A
 entry shows why: your own size/wait rules, a trusted voter's vote, or the always-auto-install list. No
 badge means it was installed manually, or externally (outside Home Assistant entirely, e.g. a device with
 its own separate auto-update).
+
+## Settings tab
+
+Covered on its own page: [Settings reference](Settings-reference).
