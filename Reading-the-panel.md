@@ -6,6 +6,7 @@ Each row's trailing badge:
 
 | Badge | Meaning |
 | :--- | :--- |
+| No badge | Ready, with nothing scheduled: there's an update waiting on you to click Install yourself. |
 | <img src="badge_updates_auto_install_time.png" width="93" height="32" alt="Download icon with a time"> | Will auto-install at that time (cancellable until it does). |
 | <img src="badge_updates_auto_install_ha.png" width="45" height="32" alt="Download icon, no time"> | Home Assistant's own per-entity "Auto update" is managing this one, on its own schedule. |
 | <img src="badge_updates_postponed_core.png" width="148" height="32" alt="Pause icon with a Home Assistant version"> | Postponed, blocked until Home Assistant itself reaches that version. |
