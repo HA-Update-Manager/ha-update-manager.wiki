@@ -4,12 +4,14 @@ What the Updates tab, History tab, and the update-detail dialog actually show yo
 
 Each row's trailing badge:
 
-* **Postponed** <img src="badge_updates_postponed_day_time.png" width="111" height="24" alt="Clock icon with a day and time"> Its own wait period hasn't ended yet (or "very soon" with no time shown). No auto-install set up, so it'll still need a manual click once ready.
-* **Postponed** <img src="badge_updates_postponed_core.png" width="111" height="24" alt="Pause icon with a Home Assistant version"> Blocked until Home Assistant itself reaches that version.
-* **Ready to update** (no badge) Nothing scheduled: click Install yourself.
-* **Ready to update, or Postponed** <img src="badge_updates_auto_install_time.png" width="111" height="24" alt="Download icon with a time"> Will auto-install at that time (cancellable). Under Postponed, that time is only a forecast, the wait period itself hasn't ended yet.
-* **Ready to update** <img src="badge_updates_auto_install_ha.png" width="111" height="24" alt="Download icon, no time"> Home Assistant's own per-entity "Auto update" is managing this one.
-* **Installing** A spinner or progress ring.
+| Badge | Section | Meaning |
+| :--- | :--- | :--- |
+| ![Clock icon with a day and time](badge_updates_postponed_day_time.png) | Postponed | Its own wait period hasn't ended yet (or "very soon" with no time shown). No auto-install set up, so it'll still need a manual click once ready. |
+| ![Pause icon with a Home Assistant version](badge_updates_postponed_core.png) | Postponed | Blocked until Home Assistant itself reaches that version. |
+| No badge | Ready to update | Nothing scheduled: click Install yourself. |
+| ![Download icon with a time](badge_updates_auto_install_time.png) | Ready to update, or Postponed | Will auto-install at that time (cancellable). Under Postponed, that time is only a forecast, the wait period itself hasn't ended yet. |
+| ![Download icon, no time](badge_updates_auto_install_ha.png) | Ready to update | Home Assistant's own per-entity "Auto update" is managing this one. |
+| A spinner or progress ring | Installing | Right now. |
 
 An entity on the always-exclude list still goes through the same Postponed wait as any other, "Always
 manual" only changes whether it auto-installs once ready, not whether it waits first.
@@ -17,8 +19,10 @@ manual" only changes whether it auto-installs once ready, not whether it waits f
 A second, separate pill can sit right next to that one, whenever anyone has already voted on this exact
 version jump:
 
-* **Healthy** <img src="badge_updates_healthy.png" width="46" height="24" alt="Thumb-up icon with a count"> This many healthy votes, no problematic ones reported.
-* **Problematic** <img src="badge_updates_problematic.png" width="46" height="24" alt="Alert icon with a count"> This many problematic votes. Shown instead of the healthy count whenever there's at least one, even if healthy votes also exist, see **Discouraged** below.
+| Badge | Meaning |
+| :--- | :--- |
+| ![Thumb-up icon with a count](badge_updates_healthy.png) | This many healthy votes, no problematic ones reported. |
+| ![Alert icon with a count](badge_updates_problematic.png) | This many problematic votes. Shown instead of the healthy count whenever there's at least one, even if healthy votes also exist, see **Discouraged** below. |
 
 The row's own status text underneath adds the rest: **Discouraged** means a problematic community
 verdict is holding it back; **Skipped** means you used Home Assistant's own "Skip this version" on it. A
