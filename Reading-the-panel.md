@@ -14,6 +14,12 @@ Each row's trailing badge:
   it gets there.
 * A spinner or progress ring: installing right now.
 
+The "Postponed" section groups both of the first two together (anything not ready yet, for either
+reason), so seeing an entity there doesn't by itself mean it's blocked on a newer Home Assistant: check
+which of the two badges it actually has. An entity on the always-exclude list still goes through this
+same wait, same as any other, "Always manual" only changes whether it auto-installs once ready, not
+whether it waits first.
+
 The row's own status text underneath adds the rest: **Discouraged** means a problematic community
 verdict is holding it back; **Skipped** means you used Home Assistant's own "Skip this version" on it. A
 line ending in "⋅ Always manual" means this entity is on the always-exclude list, see
@@ -31,8 +37,8 @@ bottom:
    **Skipped** instead if you've used Home Assistant's own "Skip this version" on it (with an "Undo skip"
    action).
 3. One of:
-   * **Postponed**: a manual install already failed because Home Assistant itself needs to be newer
-     first; shows your current version next to the required one.
+   * **Postponed**: this release needs a newer Home Assistant than you're running; shows your current
+     version next to the required one.
    * **Managed by Home Assistant**: its own per-entity "Auto update" toggle is on, so Update Manager
      steps back entirely.
    * **Auto-install**: a scheduled time (cancellable), or a warning that it's held back by the community
