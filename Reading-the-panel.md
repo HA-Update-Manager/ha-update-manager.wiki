@@ -6,10 +6,10 @@ Each row's trailing badge:
 
 | Badge | Meaning |
 | :--- | :--- |
-| ![Download icon with a time](badge_updates_auto_install_time.png) | Will auto-install at that time (cancellable until it does). |
-| ![Download icon, no time](badge_updates_auto_install_ha.png) | Home Assistant's own per-entity "Auto update" is managing this one, on its own schedule. |
-| ![Pause icon with a Home Assistant version](badge_updates_postponed_core.png) | Postponed, blocked until Home Assistant itself reaches that version. |
-| ![Clock icon with a day and time](badge_updates_postponed_day_time.png) | Still waiting for its own wait period to end, not actually ready yet (or "very soon" with no time yet). No auto-install is set up for this one, so it'll still need a manual click once it gets there. |
+| <img src="badge_updates_auto_install_time.png" height="32" alt="Download icon with a time"> | Will auto-install at that time (cancellable until it does). |
+| <img src="badge_updates_auto_install_ha.png" height="32" alt="Download icon, no time"> | Home Assistant's own per-entity "Auto update" is managing this one, on its own schedule. |
+| <img src="badge_updates_postponed_core.png" height="32" alt="Pause icon with a Home Assistant version"> | Postponed, blocked until Home Assistant itself reaches that version. |
+| <img src="badge_updates_postponed_day_time.png" height="32" alt="Clock icon with a day and time"> | Still waiting for its own wait period to end, not actually ready yet (or "very soon" with no time yet). No auto-install is set up for this one, so it'll still need a manual click once it gets there. |
 | A spinner or progress ring | Installing right now. |
 
 The "Postponed" section groups both of the first two together (anything not ready yet, for either
@@ -50,7 +50,7 @@ click; it doesn't install anything itself.
 ## History tab
 
 Entries are grouped into Today, Yesterday, This week, This month, and Earlier. A download-icon badge
-(![Download icon](badge_history_auto_installed.png)) on an entry means it auto-installed; opening the
+(<img src="badge_history_auto_installed.png" height="20" alt="Download icon">) on an entry means it auto-installed; opening the
 entry shows why: your own size/wait rules, a trusted voter's vote, or the always-auto-install list. No
 badge means it was installed manually, or externally (outside Home Assistant entirely, e.g. a device with
 its own separate auto-update).
