@@ -4,20 +4,17 @@ What the Updates tab, History tab, and the update-detail dialog actually show yo
 
 Each row's trailing badge:
 
-| Badge | Meaning |
-| :--- | :--- |
-| No badge | Ready, with nothing scheduled: there's an update waiting on you to click Install yourself. |
-| <img src="badge_updates_auto_install_time.png" width="93" height="32" alt="Download icon with a time"> | Will auto-install at that time (cancellable until it does). |
-| <img src="badge_updates_auto_install_ha.png" width="45" height="32" alt="Download icon, no time"> | Home Assistant's own per-entity "Auto update" is managing this one, on its own schedule. |
-| <img src="badge_updates_postponed_core.png" width="148" height="32" alt="Pause icon with a Home Assistant version"> | Postponed, blocked until Home Assistant itself reaches that version. |
-| <img src="badge_updates_postponed_day_time.png" width="93" height="32" alt="Clock icon with a day and time"> | Still waiting for its own wait period to end, not actually ready yet (or "very soon" with no time yet). No auto-install is set up for this one, so it'll still need a manual click once it gets there. |
-| A spinner or progress ring | Installing right now. |
+| Badge | Section | Meaning |
+| :--- | :--- | :--- |
+| No badge | Ready to update | Nothing scheduled: there's an update waiting on you to click Install yourself. |
+| <img src="badge_updates_auto_install_time.png" width="148" height="32" alt="Download icon with a time"> | Ready to update, or Postponed | Will auto-install at that time (cancellable until it does). Under Postponed, that time is only a forecast: the wait period itself hasn't ended yet. |
+| <img src="badge_updates_auto_install_ha.png" width="148" height="32" alt="Download icon, no time"> | Ready to update | Home Assistant's own per-entity "Auto update" is managing this one, on its own schedule. |
+| <img src="badge_updates_postponed_core.png" width="148" height="32" alt="Pause icon with a Home Assistant version"> | Postponed | Blocked until Home Assistant itself reaches that version. |
+| <img src="badge_updates_postponed_day_time.png" width="148" height="32" alt="Clock icon with a day and time"> | Postponed | Still waiting for its own wait period to end, not actually ready yet (or "very soon" with no time yet). No auto-install is set up for this one, so it'll still need a manual click once it gets there. |
+| A spinner or progress ring | (either) | Installing right now. |
 
-The "Postponed" section groups both of the first two together (anything not ready yet, for either
-reason), so seeing an entity there doesn't by itself mean it's blocked on a newer Home Assistant: check
-which of the two badges it actually has. An entity on the always-exclude list still goes through this
-same wait, same as any other, "Always manual" only changes whether it auto-installs once ready, not
-whether it waits first.
+An entity on the always-exclude list still goes through the same Postponed wait as any other, "Always
+manual" only changes whether it auto-installs once ready, not whether it waits first.
 
 The row's own status text underneath adds the rest: **Discouraged** means a problematic community
 verdict is holding it back; **Skipped** means you used Home Assistant's own "Skip this version" on it. A
