@@ -6,12 +6,12 @@ Each row's trailing badge:
 
 | Badge | Section | Meaning |
 | :--- | :--- | :--- |
-| ![Clock icon with a day and time](badge_updates_postponed_day_time.png) | Postponed | Its own wait period hasn't ended yet (or "very soon" with no time shown). No auto-install set up, so it'll still need a manual click once ready. |
-| ![Pause icon with a Home Assistant version](badge_updates_postponed_core.png) | Postponed | Blocked until Home Assistant itself reaches that version. |
-| No badge | Ready to update | Nothing scheduled: click Install yourself. |
-| ![Download icon with a time](badge_updates_auto_install_time.png) | Ready to update, or Postponed | Will auto-install at that time (cancellable). Under Postponed, that time is only a forecast, the wait period itself hasn't ended yet. |
-| ![Download icon, no time](badge_updates_auto_install_ha.png) | Ready to update | Home Assistant's own per-entity "Auto update" is managing this one. |
-| A spinner or progress ring | Installing | Right now. |
+| ![Clock icon with a day and time](badge_updates_postponed_day_time.png) | `Postponed` | Its own wait period hasn't ended yet (or "very soon" with no time shown). No auto-install set up, so it'll still need a manual click once ready. |
+| ![Pause icon with a Home Assistant version](badge_updates_postponed_core.png) | `Postponed` | Blocked until Home Assistant itself reaches that version. |
+| No badge | `Ready to update` | Nothing scheduled: click Install yourself. |
+| ![Download icon with a time](badge_updates_auto_install_time.png) | `Ready to update` or `Postponed` | Will auto-install at that time (cancellable). Under Postponed, that time is only a forecast, the wait period itself hasn't ended yet. |
+| ![Download icon, no time](badge_updates_auto_install_ha.png) | `Ready to update` | Home Assistant's own per-entity "Auto update" is managing this one. |
+| A spinner or progress ring | `Installing` | Right now. |
 
 An entity on the always-exclude list still goes through the same Postponed wait as any other, "Always
 manual" only changes whether it auto-installs once ready, not whether it waits first.
