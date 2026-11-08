@@ -8,9 +8,11 @@ every 15 minutes.
 
 * **A pending update isn't showing as "ready" yet**: staging recomputes every 15 minutes, so it can lag
   the wait-days boundary by that much.
-* **A History entry says "Install method: External"**: happened outside Home Assistant entirely (a
-  device/app with its own auto-update, e.g. a UniFi switch), only noticed once it already had a newer
-  version.
+* **A History entry has no "Install method" row at all**: it wasn't installed by Update Manager itself,
+  and no `update.install` call could be attributed to it either. Could be a device/app with its own
+  auto-update entirely outside Home Assistant (e.g. a UniFi switch), or a real action taken through Home
+  Assistant that just doesn't go through that service call (reimporting a Blueprint, say) -- those look
+  identical here, so this row is left out rather than guessing which.
 
 ## Community voting
 

@@ -58,8 +58,8 @@ click; it doesn't install anything itself.
 Entries are grouped into Today, Yesterday, This week, This month, and Earlier. A download-icon badge
 (<img src="badge_history_auto_installed.png" width="28" height="20" alt="Download icon">) on an entry means it auto-installed; opening the
 entry shows why: your own size/wait rules, a trusted voter's vote, or the always-auto-install list. No
-badge means it was installed manually, or externally (outside Home Assistant entirely, e.g. a device with
-its own separate auto-update).
+badge means it was installed manually, or Update Manager couldn't confirm how; opening the entry's own
+"Install method" row shows which, when it's actually known.
 
 ## Settings tab
 

@@ -2,13 +2,13 @@ Every entity Update Manager creates lives under its own "Update Manager" device.
 
 ## Status sensors
 
-* One per status the Updates tab groups by: `sensor.update_manager_ready`, `_waiting`, `_blocked`,
-  `_skipped`, `_not_installable`. Each sensor's state is that status's own count, with affected entities
-  listed in its attributes; point a `numeric_state` trigger at one directly, e.g. to notify when anything
-  becomes Discouraged.
+* One per status the Updates tab groups by: `sensor.update_manager_ready_to_update`, `_postponed`,
+  `_discouraged`, `_skipped`, `_not_installable`. Each sensor's state is that status's own count, with
+  affected entities listed in its attributes; point a `numeric_state` trigger at one directly, e.g. to
+  notify when anything becomes Discouraged.
 * `sensor.update_manager_needs_manual_action` separately counts "Ready to update" entities that won't
   auto-install on their own, i.e. what's left for you to do yourself.
-* `sensor.update_manager_pending_installs`/`sensor.update_manager_failed_installs` expose the exact
+* `sensor.update_manager_scheduled_installs`/`sensor.update_manager_failed_installs` expose the exact
   same live lists the built-in "Scheduled updates"/"Failed updates" persistent notifications are built
   from (entity_id/to_version/execute_at, and entity_id/to_version/reason respectively), so an
   automation can read the same information those notifications show.
@@ -24,8 +24,11 @@ Fired on `hass.bus` for the three discrete moments an automation might want to r
 | `update_manager_install_failed` | An auto-install's `update.install` call raised | `entity_id`, `to_version` |
 
 Ongoing status is already covered by the sensors above; these events are only for the moments in
-between. `install_method` is `auto`, `manual`, or `external` (updated itself outside Home Assistant, e.g.
-a device with its own separate auto-update setting).
+between. `install_method` is `auto`, `manual`, or `external`. `external` only ever means no
+`update.install` call could be attributed to this install, not a confirmed fact about where it actually
+happened: a device genuinely self-updating outside Home Assistant (e.g. its own separate auto-update
+setting) and a real action taken through Home Assistant that simply doesn't go through that service call
+look identical here.
 
 ## Native automation triggers (beta)
 
@@ -103,13 +106,11 @@ automation:
           message: >-
             {{ device_name }} updated from {{ trigger.event.data.from_version }} to
             {{ trigger.event.data.to_version }}
-            {% if trigger.event.data.auto_installed -%}
-            (auto-installed, {{ reason }}).
-            {%- elif trigger.event.data.install_method == "manual" -%}
-            (installed manually).
-            {%- else -%}
-            (installed outside Home Assistant).
-            {%- endif %}
+            {%- if trigger.event.data.auto_installed %}
+            (auto-installed, {{ reason }})
+            {%- elif trigger.event.data.install_method == "manual" %}
+            (installed manually)
+            {%- endif %}.
           data:
             url: /update-manager/history
             clickAction: /update-manager/history
