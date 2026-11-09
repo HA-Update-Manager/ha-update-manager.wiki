@@ -44,6 +44,20 @@ Marked beta: built on a Home Assistant trigger API that's still young and can st
 might need adjusting on a future Home Assistant release. Existing automations using them aren't expected
 to break, but it's worth knowing before building something critical on top of them.
 
+## Native automation conditions (beta)
+
+Two conditions also show up directly in the automation editor's own condition picker (search for
+"Update Manager"), each with a native entity-target field to pick which update entity to check right
+now, instead of hand-rolling a template against this integration's own internal state:
+
+* **Held back by community**: true when the targeted update is currently held back by a problematic
+  community verdict.
+* **Postponed**: true when the targeted update's pending auto-install is currently waiting for a newer
+  Home Assistant Core version.
+
+Picking more than one entity requires all of them to pass, not just one. Same beta status as the
+triggers above, for the same reason.
+
 ## Actions
 
 Available under Settings > Tools > Actions, so an automation can act on `update_manager_announced`
