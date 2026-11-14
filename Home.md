@@ -7,6 +7,8 @@ why you'd want it, and how to install and set it up. This Wiki covers the rest, 
   detail dialog's own timeline actually mean.
 * **[How auto-install decides](How-auto-install-decides)**: the exact order Update Manager checks before
   installing anything on its own.
+* **[Install order and Zigbee pacing](Install-order-and-Zigbee-pacing)**: why some updates wait their turn
+  during **Update all**/auto-install, and why Zigbee devices install one at a time.
 * **[Settings reference](Settings-reference)**: every setting on the Settings tab, explained.
 * **[Automating Update Manager](Automating-Update-Manager)**: the sensors, events, and actions it
   exposes, with a ready-to-paste example automation.

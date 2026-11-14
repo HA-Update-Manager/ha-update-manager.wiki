@@ -14,10 +14,9 @@ excluded entirely, but can't get its own, different waiting period.
 
 ## Install order & Zigbee pacing
 
-Only applies when **Update all** or auto-install triggers the install. The detail dialog's own
-"Open update" button just opens Home Assistant's native update dialog for the actual install click, same
-as clicking an update anywhere else in Home Assistant, so none of those go through Update Manager's
-pacing at all.
+See [Install order and Zigbee pacing](Install-order-and-Zigbee-pacing) for the full explanation: both
+only ever apply when **Update all** or auto-install triggers the install, never a native "Open update"
+click.
 
 ## Needing a newer Home Assistant Core
 
