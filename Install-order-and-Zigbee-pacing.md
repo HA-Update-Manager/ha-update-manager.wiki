@@ -14,7 +14,3 @@ Say **Update all** finds a mixed pile ready at once: a few Marketplace apps, thr
 **Rule 1: Core always installs before a ZHA firmware update.** A ZHA Zigbee firmware transfer runs inside Home Assistant Core's own process, so a Core restart happening at the same time could cut it off mid-air. Core goes first on purpose: a ZHA transfer is usually quicker, so letting it go first would delay Core every time, while this way a ZHA update waits at most one Core restart. The Supervisor has to already be current before Core (or Home Assistant OS) can update at all, so Core (and OS) wait for that too, automatically, whenever it applies.
 
 **Rule 2: Zigbee devices on the same network always install one at a time**, ZHA or Zigbee2MQTT alike. This is about not overloading the Zigbee mesh by flashing several devices over the same radio at once. A lone Zigbee update, or the first of several, still goes immediately; only a second one already waiting its turn is actually paced, and a ZHA network and a Zigbee2MQTT network each pace themselves separately.
-
-## The badge, and the Open update shortcut
-
-A waiting update shows a "Waiting for X to finish" badge, naming exactly what it's waiting for. A single **Open update** click in the detail dialog always goes straight through, exactly like any other update in Home Assistant.
