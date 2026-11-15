@@ -5,7 +5,7 @@ Say **Update all** finds a mixed pile ready at once: a few Marketplace apps, thr
 - The three Zigbee2MQTT plugs each start too, but pace themselves one at a time on their own Zigbee network (see Rule 2 below).
 - The Supervisor installs immediately.
 
-**Only two specific things actually wait on each other:**
+**Only two specific things actually wait for something else:**
 - Home Assistant Core waits for the Supervisor, but only if the Supervisor also had its own update pending.
 - The two ZHA light bulbs wait for Home Assistant Core, and then pace themselves one at a time too (same Rule 2).
 
