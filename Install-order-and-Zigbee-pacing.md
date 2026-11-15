@@ -1,7 +1,7 @@
-Say **Update all** finds a mixed pile ready at once: a few HACS integrations, three Zigbee2MQTT plugs' firmware, two ZHA light bulbs' firmware, the Supervisor, and Home Assistant Core.
+Say **Update all** finds a mixed pile ready at once: a few Marketplace apps, three Zigbee2MQTT plugs' firmware, two ZHA light bulbs' firmware, the Supervisor, and Home Assistant Core.
 
 **Almost all of it starts at the same moment, not one group after another:**
-- The HACS integrations install immediately.
+- The Marketplace apps install immediately, with one narrow exception: two of them installing at the exact same instant briefly wait for each other, to protect a backup step they share. Anything else here never waits for a Marketplace app, and a Marketplace app never waits for anything else here.
 - The three Zigbee2MQTT plugs each start too, but pace themselves one at a time on their own Zigbee network (see Rule 2 below). That pacing runs on its own, alongside everything else here, it has nothing to do with Core or the Supervisor.
 - The Supervisor installs immediately.
 
