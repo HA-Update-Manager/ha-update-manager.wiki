@@ -19,8 +19,18 @@ Small, medium, and large updates (see how a release is sized under
 
 ## Announce countdown
 
-How long a cancellable countdown runs before a scheduled auto-install actually executes, from 1 hour up
-to 336 hours (14 days). Defaults to 24 hours.
+How long a cancellable countdown runs before a scheduled auto-install actually executes, from 0 (skip the
+notice entirely, install the moment it's otherwise allowed) up to 336 hours (14 days). Defaults to 24
+hours.
+
+## AI safety check
+
+An optional `ai_task` entity, right next to the announce countdown above, that reviews a scheduled
+auto-install's real release notes just before it fires, cancelling it with a short, visible reason if it
+spots a concrete breaking change, required migration, known serious bug, or data-loss risk. Needs the
+announce countdown above 0 hours to actually have time to run, the entity picker disables itself at 0.
+Fails open on any error, missing release notes, or an unreachable `ai_task` entity: same as not having
+one configured at all. The update-detail dialog's timeline always shows the outcome once one is picked.
 
 ## Entity overrides
 
@@ -45,6 +55,12 @@ A list of GitHub usernames whose own "healthy" vote on a specific version jump o
 rules entirely, skipping straight to ready. See
 [How auto-install decides](How-auto-install-decides) for exactly how this weighs against a problem report
 from someone else.
+
+## Copy settings
+
+A link in Settings' own footer that copies every setting (plus your linked GitHub username, never a
+token) as JSON to the clipboard, so a bug report can paste the whole thing instead of being asked the
+same settings questions every time.
 
 ## Updates tab display filters
 

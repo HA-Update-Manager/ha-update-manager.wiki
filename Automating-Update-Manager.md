@@ -190,11 +190,18 @@ itself once resolved, and an Install button right on the manual-install one?
 
 These four examples stay deliberately simple.
 
-Want to run an update's release notes through your own AI setup before letting it proceed? The same
-`update_manager_announced` event plus `update_manager.get_release_notes` and
-`update_manager.cancel_scheduled_install` give you everything needed to do that from an automation, with
-Update Manager staying deterministic and provider-independent. See
-[issue #9](https://github.com/HA-Update-Manager/ha-update-manager/issues/9) for the discussion that led to
-these actions, and
+Want to run an update's release notes through AI before letting it proceed? Update Manager now has that
+built in: pick an `ai_task` entity in Settings (see [Settings reference](Settings-reference) and
+[How auto-install decides](How-auto-install-decides)) and it reviews a scheduled auto-install's real
+release notes on its own, no automation needed, same conservative criteria this was already proven out as
+a personal automation first. See
+[discussion #11](https://github.com/HA-Update-Manager/ha-update-manager/discussions/11).
+
+Want more control than that built-in check gives you, your own AI setup instead, or something else
+entirely reacting to a scheduled auto-install? The same `update_manager_announced` event plus
+`update_manager.get_release_notes` and `update_manager.cancel_scheduled_install` give you everything
+needed to do that from an automation, with Update Manager staying deterministic and provider-independent.
+See [issue #9](https://github.com/HA-Update-Manager/ha-update-manager/issues/9) for the discussion that
+led to these actions, and
 [Discussions > Show and tell](https://github.com/HA-Update-Manager/ha-update-manager/discussions/categories/show-and-tell)
 for a working example someone already built this way.

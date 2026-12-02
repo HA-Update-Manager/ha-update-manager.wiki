@@ -29,14 +29,24 @@ verdict is holding it back; **Skipped** means you used Home Assistant's own "Ski
 line ending in "⋅ Always manual" means this entity is on the always-exclude list, see
 [Settings reference](Settings-reference).
 
+A Zigbee update's version numbers also show a real, human-readable firmware version in parentheses next
+to the raw number Zigbee itself reports (e.g. "1.93.7"), once known, the same way in History and the size
+badge.
+
+Once there's nothing left to do here, a vote-nudge card shows up asking "How did this update treat you?":
+picks a recent, unrated install of yours and offers the same one-tap vote buttons History rows already
+have, or a Skip to move on.
+
 ## The update-detail dialog's timeline
 
 Clicking an entity opens a dialog with a visual timeline of that one update's lifecycle, roughly top to
 bottom:
 
 1. **Update available**: the version jump and its size, plus any community-vote info and report
-   controls. Skipped as its own step (folded into the next one) when there was no wait at all, e.g. a
-   small update with no wait days configured.
+   controls. For a genuine Zigbee device, its real manufacturer and model show right under the entity's
+   name (skipped when the name already says it), and a Spook blueprint-update entity is identified for
+   voting the same way an app or device update already is. Skipped as its own step (folded into the next
+   one) when there was no wait at all, e.g. a small update with no wait days configured.
 2. **Ready to update**: shown dimmed while still waiting (with a "Force ready" shortcut), or as
    **Skipped** instead if you've used Home Assistant's own "Skip this version" on it (with an "Undo skip"
    action).
@@ -46,7 +56,9 @@ bottom:
    * **Managed by Home Assistant**: its own per-entity "Auto update" toggle is on, so Update Manager
      steps back entirely.
    * **Auto-install**: a scheduled time (cancellable), or a warning that it's held back by the community
-     verdict for now.
+     verdict for now. If an AI safety check is configured (see [Settings reference](Settings-reference)),
+     this step also shows its outcome once there is one: passed, cancelled with its own short reason, or
+     that the check itself failed.
 4. **Installing**: only shown while genuinely queued behind Zigbee pacing or the safe install order (see
    [Known limitations](Known-limitations)), with its own Cancel action.
 

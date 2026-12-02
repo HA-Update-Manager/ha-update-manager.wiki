@@ -6,7 +6,7 @@ excluded entirely, but can't get its own, different waiting period.
 ## Community voting
 
 * Only works for entities identifiable as a Marketplace integration, Home Assistant Core/Supervisor/OS, a
-  recognized Zigbee device model, or an app.
+  recognized Zigbee device model, a Spook blueprint, or an app.
 * Casting a vote requires linking a GitHub account (a quick one-time device-flow step); reading verdicts
   doesn't.
 * A vote (and the community block) applies to the *exact* version jump. A negative verdict on 1.0.0 to

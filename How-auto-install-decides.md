@@ -9,6 +9,11 @@ For a specific entity's pending update, Update Manager checks, in this exact ord
    anyone is enough, no quorum needed.
 4. **Otherwise, your own size-based rules apply**: waiting period elapsed, size toggle on, announce, then
    install.
+5. **If an AI safety check is configured** (see [Settings reference](Settings-reference)), it gets one
+   last look right before that scheduled install actually fires: reads the real release notes, and
+   cancels with a short, visible reason if it spots a concrete breaking change, required migration,
+   known serious bug, or data-loss risk. Fails open on any error, missing release notes, or an
+   unreachable `ai_task` entity.
 
 A blocked update shows an "Auto-install held back" alert naming the trusted voter or reported count; the
 Community section on that dialog shows each reported reason. A vote (and this block) applies to the
