@@ -1,8 +1,10 @@
 ## How data updates
 
-Updates/History refresh automatically as Home Assistant reports new information. Community-vote data is
-cached for up to an hour (the panel's manual refresh button forces a fresh fetch). Staging recomputes
-every 15 minutes.
+Updates/History refresh automatically as Home Assistant reports new information. Staging recomputes every
+15 minutes. Community-vote data and a Zigbee device's own real firmware version are cached for up to an
+hour, but refresh automatically too: once an hour for everything, and immediately the moment a specific
+update becomes "ready" (just before an auto-install decision might get made). The panel's manual refresh
+button still exists for "I want it right now", it's just no longer the only way to get fresh data.
 
 ## Timing
 
