@@ -7,8 +7,8 @@ For a specific entity's pending update, Update Manager checks, in this exact ord
    toggle, even over someone else's problem report on the same jump.
 3. **Any problematic community vote blocks it** (unless step 2 already overrode it): one vote from
    anyone is enough, no quorum needed.
-4. **Otherwise, your own size-based rules apply**: waiting period elapsed, size toggle on, announce, then
-   install.
+4. **Otherwise, your own size-based rules apply**: weekday & time restrictions (if configured), waiting
+   period elapsed, size toggle on, announce, then install.
 5. **If an AI safety check is configured** (see [Settings reference](Settings-reference)), it gets one
    last look right before that scheduled install actually fires: reads the real release notes, and
    cancels with a short, visible reason if it spots a concrete breaking change, required migration,
