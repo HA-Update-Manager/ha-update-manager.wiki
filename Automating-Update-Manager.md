@@ -3,9 +3,9 @@ Every entity Update Manager creates lives under its own "Update Manager" device.
 ## Status sensors
 
 * One per status the Updates tab groups by: `sensor.update_manager_ready_to_update`, `_postponed`,
-  `_discouraged`, `_skipped`, `_not_installable`. Each sensor's state is that status's own count, with
-  affected entities listed in its attributes; point a `numeric_state` trigger at one directly, e.g. to
-  notify when anything becomes Discouraged.
+  `_skipped`, `_not_installable`. Each sensor's state is that status's own count, with affected entities
+  listed in its attributes; point a `numeric_state` trigger at one directly, e.g. to notify when anything
+  becomes Postponed.
 * `sensor.update_manager_needs_manual_action` separately counts "Ready to update" entities that won't
   auto-install on their own, i.e. what's left for you to do yourself.
 * `sensor.update_manager_scheduled_installs`/`sensor.update_manager_failed_installs` expose the exact
@@ -60,13 +60,15 @@ triggers above, for the same reason.
 
 ## Actions
 
-Available under Settings > Tools > Actions, so an automation can act on `update_manager_announced`
-without the panel involved, e.g. analyzing release notes before letting a scheduled auto-install proceed:
+Available under Settings > Tools > Actions, for any automation that wants to read or act on an update
+without the panel involved — whether that's reacting to `update_manager_announced` before a scheduled
+auto-install proceeds, or checking/annotating any update at all, manual installs included:
 
 | Action | Does |
 | --- | --- |
-| `update_manager.get_release_notes` | Returns the same compiled release notes the update-detail dialog itself shows, from the currently installed version up to `to_version` (defaults to the entity's own current latest version if omitted). |
-| `update_manager.cancel_scheduled_install` | Cancels a scheduled auto-install for `to_version` (same default as above). |
+| `update_manager.get_details` | An update's status, timeline (available since, ready at/since, scheduled auto-install time), community vote counts, and AI safety check result, all in one call. Add `release_notes: true` to also include the real compiled release notes, plus the entity's own warning/info messages. |
+| `update_manager.set_custom_message` | Attach your own plain-text note to an update, e.g. after running your own check (an `ai_task` call, or anything else). Shown right in that update's detail dialog, and returned by `get_details`. An empty message clears it; a message is dropped automatically once a newer version comes along, or the update gets installed or skipped. |
+| `update_manager.cancel_scheduled_install` | Cancels a scheduled auto-install for the entity's own current latest version. |
 
 ## Example: notify yourself for every scheduled auto-install
 
@@ -193,15 +195,14 @@ These four examples stay deliberately simple.
 Want to run an update's release notes through AI before letting it proceed? Update Manager now has that
 built in: pick an `ai_task` entity in Settings (see [Settings reference](Settings-reference) and
 [How auto-install decides](How-auto-install-decides)) and it reviews a scheduled auto-install's real
-release notes on its own, no automation needed, same conservative criteria this was already proven out as
-a personal automation first. See
-[discussion #11](https://github.com/HA-Update-Manager/ha-update-manager/discussions/11).
+release notes on its own, no automation needed.
 
 Want more control than that built-in check gives you, your own AI setup instead, or something else
-entirely reacting to a scheduled auto-install? The same `update_manager_announced` event plus
-`update_manager.get_release_notes` and `update_manager.cancel_scheduled_install` give you everything
-needed to do that from an automation, with Update Manager staying deterministic and provider-independent.
-See [issue #9](https://github.com/HA-Update-Manager/ha-update-manager/issues/9) for the discussion that
-led to these actions, and
+entirely reacting to a scheduled auto-install? `update_manager.set_custom_message` lets your own
+automation (an `ai_task` call, or any logic you like) attach a visible note to a specific update after
+checking it yourself, whether that update ends up installing automatically or you install it by hand.
+Combine it with `update_manager.cancel_scheduled_install` on the same `update_manager_announced` event if
+you also want to block a risky auto-install outright, same as the built-in check does. Update Manager
+stays deterministic and provider-independent either way. See
 [Discussions > Show and tell](https://github.com/HA-Update-Manager/ha-update-manager/discussions/categories/show-and-tell)
-for a working example someone already built this way.
+for examples others have already built this way.

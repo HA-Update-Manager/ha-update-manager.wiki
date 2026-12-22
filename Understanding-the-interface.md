@@ -22,12 +22,11 @@ version jump:
 | Badge | Meaning |
 | :--- | :--- |
 | ![Thumb-up icon with a count](badge_updates_healthy.png) | This many healthy votes, no problematic ones reported. |
-| ![Alert icon with a count](badge_updates_problematic.png) | This many problematic votes. Shown instead of the healthy count whenever there's at least one, even if healthy votes also exist, see **Discouraged** below. |
+| ![Alert icon with a count](badge_updates_problematic.png) | This many problematic votes. Shown instead of the healthy count whenever there's at least one, even if healthy votes also exist. Doesn't change this row's own status text below: a problematic verdict only holds back *auto-install*, surfaced as a warning inside the detail dialog's own Auto-install step (see below), not as a different status here. |
 
-The row's own status text underneath adds the rest: **Discouraged** means a problematic community
-verdict is holding it back; **Skipped** means you used Home Assistant's own "Skip this version" on it. A
-line ending in "⋅ Always manual" means this entity is on the always-exclude list, see
-[Settings reference](Settings-reference).
+The row's own status text underneath adds the rest: **Skipped** means you used Home Assistant's own
+"Skip this version" on it. A line ending in "⋅ Always manual" means this entity is on the always-exclude
+list, see [Settings reference](Settings-reference).
 
 A Zigbee update's version numbers also show a real, human-readable firmware version in parentheses next
 to the raw number Zigbee itself reports (e.g. "1.93.7"), once known, the same way in History and the size
